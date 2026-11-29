@@ -1,7 +1,7 @@
 {
  "season": 2026,
- "asOfWeek": 12,
- "asOfNote": "Results through Week 12 (Nov 21, 2026)",
+ "asOfWeek": 13,
+ "asOfNote": "Results through Week 13 (Nov 28, 2026)",
  "players": [
   "Tyler",
   "Tatum",
@@ -5362,7 +5362,7 @@
     "Tatum": "Miami (FL)",
     "Abigail": "Miami (FL)"
    },
-   "winner": null
+   "winner": "Miami (FL)"
   },
   {
    "key": "W13_California_Pittsburgh",
@@ -5374,7 +5374,7 @@
     "Tatum": "California",
     "Abigail": "California"
    },
-   "winner": null
+   "winner": "California"
   },
   {
    "key": "W13_Clemson_SouthCarolina",
@@ -5386,7 +5386,7 @@
     "Tatum": "Clemson",
     "Abigail": "Clemson"
    },
-   "winner": null
+   "winner": "Clemson"
   },
   {
    "key": "W13_Duke_WakeForest",
@@ -5398,7 +5398,7 @@
     "Tatum": "Duke",
     "Abigail": "Wake Forest"
    },
-   "winner": null
+   "winner": "Wake Forest"
   },
   {
    "key": "W13_Florida_FloridaState",
@@ -5410,7 +5410,7 @@
     "Tatum": "Florida State",
     "Abigail": "Florida State"
    },
-   "winner": null
+   "winner": "Florida"
   },
   {
    "key": "W13_Georgia_GeorgiaTech",
@@ -5422,7 +5422,7 @@
     "Tatum": "Georgia",
     "Abigail": "Georgia"
    },
-   "winner": null
+   "winner": "Georgia"
   },
   {
    "key": "W13_Kentucky_Louisville",
@@ -5434,7 +5434,7 @@
     "Tatum": "Louisville",
     "Abigail": "Kentucky"
    },
-   "winner": null
+   "winner": "Kentucky"
   },
   {
    "key": "W13_NCState_NorthCarolina",
@@ -5446,7 +5446,7 @@
     "Tatum": "NC State",
     "Abigail": "NC State"
    },
-   "winner": null
+   "winner": "North Carolina"
   },
   {
    "key": "W13_SMU_Stanford",
@@ -5458,7 +5458,7 @@
     "Tatum": "SMU",
     "Abigail": "SMU"
    },
-   "winner": null
+   "winner": "Stanford"
   },
   {
    "key": "W13_NotreDame_Syracuse",
@@ -5470,7 +5470,7 @@
     "Tatum": "Notre Dame",
     "Abigail": "Notre Dame"
    },
-   "winner": null
+   "winner": "Notre Dame"
   },
   {
    "key": "W13_Virginia_VirginiaTech",
@@ -5482,7 +5482,7 @@
     "Tatum": "Virginia",
     "Abigail": "Virginia Tech"
    },
-   "winner": null
+   "winner": "Virginia"
   },
   {
    "key": "W13_Arizona_ArizonaState",
@@ -5494,7 +5494,7 @@
     "Tatum": "Arizona",
     "Abigail": "Arizona"
    },
-   "winner": null
+   "winner": "Arizona"
   },
   {
    "key": "W13_Baylor_Houston",
@@ -5506,7 +5506,7 @@
     "Tatum": "Baylor",
     "Abigail": "Houston"
    },
-   "winner": null
+   "winner": "Houston"
   },
   {
    "key": "W13_BYU_Cincinnati",
@@ -5518,7 +5518,7 @@
     "Tatum": "BYU",
     "Abigail": "BYU"
    },
-   "winner": null
+   "winner": "BYU"
   },
   {
    "key": "W13_Colorado_UCF",
@@ -5530,7 +5530,7 @@
     "Tatum": "Colorado",
     "Abigail": "UCF"
    },
-   "winner": null
+   "winner": "Colorado"
   },
   {
    "key": "W13_IowaState_KansasState",
@@ -5542,7 +5542,7 @@
     "Tatum": "Kansas State",
     "Abigail": "Iowa State"
    },
-   "winner": null
+   "winner": "Iowa State"
   },
   {
    "key": "W13_Kansas_OklahomaState",
@@ -5554,7 +5554,7 @@
     "Tatum": "Kansas",
     "Abigail": "Oklahoma State"
    },
-   "winner": null
+   "winner": "Oklahoma State"
   },
   {
    "key": "W13_TCU_TexasTech",
@@ -5566,7 +5566,7 @@
     "Tatum": "Texas Tech",
     "Abigail": "Texas Tech"
    },
-   "winner": null
+   "winner": "Texas Tech"
   },
   {
    "key": "W13_Utah_WestVirginia",
@@ -5578,7 +5578,7 @@
     "Tatum": "Utah",
     "Abigail": "Utah"
    },
-   "winner": null
+   "winner": "Utah"
   },
   {
    "key": "W13_Alabama_Auburn",
@@ -5590,7 +5590,7 @@
     "Tatum": "Alabama",
     "Abigail": "Auburn"
    },
-   "winner": null
+   "winner": "Auburn"
   },
   {
    "key": "W13_Arkansas_LSU",
@@ -5602,7 +5602,7 @@
     "Tatum": "LSU",
     "Abigail": "LSU"
    },
-   "winner": null
+   "winner": "LSU"
   },
   {
    "key": "W13_MississippiState_OleMiss",
@@ -5614,7 +5614,7 @@
     "Tatum": "Ole Miss",
     "Abigail": "Ole Miss"
    },
-   "winner": null
+   "winner": "Ole Miss"
   },
   {
    "key": "W13_Missouri_Oklahoma",
@@ -5626,7 +5626,7 @@
     "Tatum": "Oklahoma",
     "Abigail": "Oklahoma"
    },
-   "winner": null
+   "winner": "Oklahoma"
   },
   {
    "key": "W13_Tennessee_Vanderbilt",
@@ -5638,7 +5638,7 @@
     "Tatum": "Tennessee",
     "Abigail": "Vanderbilt"
    },
-   "winner": null
+   "winner": "Tennessee"
   },
   {
    "key": "W13_Texas_TexasAM",
@@ -5650,7 +5650,7 @@
     "Tatum": "Texas A&M",
     "Abigail": "Texas A&M"
    },
-   "winner": null
+   "winner": "Texas"
   },
   {
    "key": "W13_Illinois_Northwestern",
@@ -5662,7 +5662,7 @@
     "Tatum": "Illinois",
     "Abigail": "Illinois"
    },
-   "winner": null
+   "winner": "Northwestern"
   },
   {
    "key": "W13_Indiana_Purdue",
@@ -5674,7 +5674,7 @@
     "Tatum": "Indiana",
     "Abigail": "Indiana"
    },
-   "winner": null
+   "winner": "Indiana"
   },
   {
    "key": "W13_Iowa_Nebraska",
@@ -5686,7 +5686,7 @@
     "Tatum": "Iowa",
     "Abigail": "Nebraska"
    },
-   "winner": null
+   "winner": "Iowa"
   },
   {
    "key": "W13_Maryland_PennState",
@@ -5698,7 +5698,7 @@
     "Tatum": "Penn State",
     "Abigail": "Penn State"
    },
-   "winner": null
+   "winner": "Penn State"
   },
   {
    "key": "W13_Michigan_OhioState",
@@ -5710,7 +5710,7 @@
     "Tatum": "Ohio State",
     "Abigail": "Ohio State"
    },
-   "winner": null
+   "winner": "Ohio State"
   },
   {
    "key": "W13_MichiganState_Rutgers",
@@ -5722,7 +5722,7 @@
     "Tatum": "Michigan State",
     "Abigail": "Michigan State"
    },
-   "winner": null
+   "winner": "Michigan State"
   },
   {
    "key": "W13_Minnesota_Wisconsin",
@@ -5734,7 +5734,7 @@
     "Tatum": "Minnesota",
     "Abigail": "Wisconsin"
    },
-   "winner": null
+   "winner": "Wisconsin"
   },
   {
    "key": "W13_Oregon_Washington",
@@ -5746,7 +5746,7 @@
     "Tatum": "Oregon",
     "Abigail": "Oregon"
    },
-   "winner": null
+   "winner": "Washington"
   },
   {
    "key": "W13_UCLA_USC",
@@ -5758,7 +5758,7 @@
     "Tatum": "USC",
     "Abigail": "USC"
    },
-   "winner": null
+   "winner": "USC"
   }
  ],
  "conferences": {
