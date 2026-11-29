@@ -917,6 +917,195 @@ td.is-best .cell-pct { color: var(--gold); }
   .hero-card::after { font-size: 8rem; }
 }
 
+.champ-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 22px 20px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(242, 193, 78, 0.55);
+  background:
+    radial-gradient(520px 220px at 100% 0%, color-mix(in srgb, var(--pc, var(--abigail)) 28%, transparent), transparent 58%),
+    radial-gradient(420px 200px at 0% 100%, rgba(242, 193, 78, 0.16), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 42%),
+    var(--card);
+  box-shadow: var(--shadow);
+}
+
+.champ-banner h2 {
+  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin-top: 6px;
+}
+
+.champ-role {
+  margin-top: 16px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.champ-name {
+  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 11vw, 5.6rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.champ-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+.champ-record .led {
+  font-size: clamp(2.6rem, 8vw, 3.8rem);
+  color: var(--gold);
+}
+
+.champ-record strong { font-variant-numeric: tabular-nums; }
+
+.podium {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.podium li {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.place-label {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.place-name { margin-top: 4px; font-size: 1.05rem; }
+
+.place-line {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.finale-stack { display: grid; gap: 12px; }
+
+.finale-story h3, .crown-card .led {
+  font-variant-numeric: tabular-nums;
+}
+
+.story { margin-top: 8px; max-width: 78ch; }
+
+.crown-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.crown-card { border-top: 3px solid var(--pc, var(--gold)); }
+
+.crown-card .led {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
+  color: var(--pc, var(--gold));
+}
+
+.conf-leaders {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.conf-leaders li {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.7fr) minmax(90px, 0.8fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.conf-name {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.conf-rec {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+}
+
+.postseason-card {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  padding: 22px 20px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(242, 193, 78, 0.55);
+  background:
+    radial-gradient(520px 200px at 100% 0%, rgba(242, 193, 78, 0.18), transparent 56%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%),
+    var(--card);
+  box-shadow: var(--shadow);
+}
+
+.postseason-card:hover { border-color: var(--gold); }
+
+.postseason-kicker {
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.postseason-title {
+  font-family: Oswald, Impact, "Arial Narrow", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: clamp(1.7rem, 4.4vw, 2.3rem);
+  line-height: 1.05;
+  color: var(--gold);
+}
+
+.postseason-copy { color: var(--muted); max-width: 62ch; }
+
+@media (min-width: 720px) {
+  .podium { grid-template-columns: 1fr 1fr; }
+  .crown-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .conf-leaders li { grid-template-columns: 1fr auto; }
+  .conf-leaders li span:nth-child(2) { grid-column: 1 / -1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }

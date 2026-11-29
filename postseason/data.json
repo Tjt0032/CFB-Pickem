@@ -1,0 +1,296 @@
+{
+  "season": "2026-27",
+  "asOf": "Pre-championship weekend. Conference championship games are set; bowl and CFP matchups will be announced Sunday, Dec 6, 2026, 11:00 AM CT on ESPN.",
+  "players": [
+    "Tyler",
+    "Tatum",
+    "Abigail"
+  ],
+  "regularSeasonFinal": {
+    "games": 478,
+    "weeks": "0-13",
+    "Abigail": {
+      "correct": 344,
+      "pct": 0.72
+    },
+    "Tyler": {
+      "correct": 337,
+      "pct": 0.705
+    },
+    "Tatum": {
+      "correct": 330,
+      "pct": 0.69
+    },
+    "champion": "Abigail",
+    "note": "The regular-season pick'em is complete and scored separately from the postseason."
+  },
+  "pickems": {
+    "conferenceChampionshipsAndBowls": {
+      "name": "Conference Championships + Power 4/ND Bowls",
+      "pointsPerGame": 1,
+      "note": "Includes the 4 Power 4 conference championships plus every regular bowl game featuring a Power 4 team or Notre Dame. CFP playoff games are scored only in the CFP Bracket pick'em.",
+      "championships": [
+        {
+          "key": "W14_TexasTech_Utah",
+          "round": "Conference Championship",
+          "conference": "Big 12",
+          "date": "2026-12-04",
+          "kickoffCT": "7:00 PM",
+          "tv": "ABC",
+          "away": "Texas Tech",
+          "home": "Utah",
+          "venue": "AT&T Stadium, Arlington",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "W14_MiamiFL_WakeForest",
+          "round": "Conference Championship",
+          "conference": "ACC",
+          "date": "2026-12-05",
+          "kickoffCT": "11:00 AM",
+          "tv": "ABC",
+          "away": "Wake Forest",
+          "home": "Miami (FL)",
+          "venue": "Bank of America Stadium, Charlotte",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "W14_Georgia_Texas",
+          "round": "Conference Championship",
+          "conference": "SEC",
+          "date": "2026-12-05",
+          "kickoffCT": "3:00 PM",
+          "tv": "ABC",
+          "away": "Texas",
+          "home": "Georgia",
+          "venue": "Mercedes-Benz Stadium, Atlanta",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "W14_Indiana_UCLA",
+          "round": "Conference Championship",
+          "conference": "Big Ten",
+          "date": "2026-12-05",
+          "kickoffCT": "7:00 PM",
+          "tv": "Fox",
+          "away": "Indiana",
+          "home": "UCLA",
+          "venue": "Lucas Oil Stadium, Indianapolis",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        }
+      ],
+      "bowls": [],
+      "bowlsNote": "Bowl matchups announced Sunday, Dec 6"
+    },
+    "cfpBracket": {
+      "name": "12-Team CFP Bracket",
+      "maxPoints": 22,
+      "scoring": {
+        "firstRound": 1,
+        "quarterfinals": 2,
+        "semifinals": 3,
+        "championship": 4
+      },
+      "selectionSunday": "Sunday, Dec 6, 2026, 11:00 AM CT, ESPN",
+      "games": [
+        {
+          "id": "R1G1",
+          "round": "First Round",
+          "game": "First Round Game 1 (8 vs 9)",
+          "date": "2026-12-18",
+          "kickoffCT": "7:00 PM",
+          "tv": "ESPN",
+          "matchup": "TBD vs TBD",
+          "points": 1,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "R1G2",
+          "round": "First Round",
+          "game": "First Round Game 2 (7 vs 10)",
+          "date": "2026-12-19",
+          "kickoffCT": "11:00 AM",
+          "tv": "ABC/ESPN",
+          "matchup": "TBD vs TBD",
+          "points": 1,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "R1G3",
+          "round": "First Round",
+          "game": "First Round Game 3 (6 vs 11)",
+          "date": "2026-12-19",
+          "kickoffCT": "2:30 PM",
+          "tv": "TNT",
+          "matchup": "TBD vs TBD",
+          "points": 1,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "R1G4",
+          "round": "First Round",
+          "game": "First Round Game 4 (5 vs 12)",
+          "date": "2026-12-19",
+          "kickoffCT": "6:30 PM",
+          "tv": "TNT",
+          "matchup": "TBD vs TBD",
+          "points": 1,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "QF1",
+          "round": "Quarterfinals",
+          "game": "Fiesta Bowl",
+          "date": "2026-12-30",
+          "kickoffCT": "6:30 PM",
+          "tv": "TNT",
+          "matchup": "TBD vs TBD",
+          "points": 2,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "QF2",
+          "round": "Quarterfinals",
+          "game": "Cotton Bowl",
+          "date": "2027-01-01",
+          "kickoffCT": null,
+          "tv": null,
+          "matchup": "TBD vs TBD",
+          "points": 2,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "QF3",
+          "round": "Quarterfinals",
+          "game": "Rose Bowl",
+          "date": "2027-01-01",
+          "kickoffCT": null,
+          "tv": null,
+          "matchup": "TBD vs TBD",
+          "points": 2,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "QF4",
+          "round": "Quarterfinals",
+          "game": "Peach Bowl",
+          "date": "2027-01-01",
+          "kickoffCT": null,
+          "tv": null,
+          "matchup": "TBD vs TBD",
+          "points": 2,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "SF1",
+          "round": "Semifinals",
+          "game": "Orange Bowl",
+          "date": "2027-01-14",
+          "kickoffCT": "6:30 PM",
+          "tv": "TNT",
+          "matchup": "TBD vs TBD",
+          "points": 3,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "SF2",
+          "round": "Semifinals",
+          "game": "Sugar Bowl",
+          "date": "2027-01-15",
+          "kickoffCT": "6:30 PM",
+          "tv": "ABC/ESPN",
+          "matchup": "TBD vs TBD",
+          "points": 3,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "id": "CHAMP",
+          "round": "Championship",
+          "game": "CFP National Championship",
+          "date": "2027-01-25",
+          "kickoffCT": null,
+          "tv": null,
+          "venue": "Las Vegas",
+          "matchup": "TBD vs TBD",
+          "points": 4,
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        }
+      ]
+    }
+  }
+}

@@ -505,6 +505,27 @@ function computeStats(data) {
       };
     });
 
+  const closingSplits = players.includes("Tyler") && players.includes("Abigail")
+    ? decided.filter((g) => g.week === 13 && g.picks && g.picks.Tyler !== g.picks.Abigail)
+    : [];
+  const closingTylerHits = closingSplits.filter((g) => g.picks.Tyler === g.winner);
+  const closingAbigailHits = closingSplits.filter((g) => g.picks.Abigail === g.winner);
+
+  let peakLead = { margin: 0, player: null, week: null };
+  const leadRun = Object.fromEntries(players.map((p) => [p, 0]));
+  for (const game of decided) {
+    for (const player of players) {
+      if (game.picks && game.picks[player] === game.winner) leadRun[player] += 1;
+    }
+    const ordered = players
+      .map((p) => ({ player: p, total: leadRun[p] }))
+      .sort((a, b) => b.total - a.total || players.indexOf(a.player) - players.indexOf(b.player));
+    const margin = ordered.length > 1 ? ordered[0].total - ordered[1].total : (ordered[0] ? ordered[0].total : 0);
+    if (margin > peakLead.margin) {
+      peakLead = { margin, player: ordered[0].player, week: game.week };
+    }
+  }
+
   const last = decided.length ? decided[decided.length - 1] : null;
 
   return {
@@ -559,6 +580,16 @@ function computeStats(data) {
       calls: upsetCalls.filter((g) => g.week === data.asOfWeek),
       splits: recapGames.filter((g) => new Set(players.map((p) => g.picks && g.picks[p])).size > 1).length,
     },
+    closing: {
+      splits: closingSplits.length,
+      abigailHits: closingAbigailHits.length,
+      tylerHits: closingTylerHits.length,
+      tylerHitLines: closingTylerHits.map((g) => {
+        const loser = g.winner === g.home ? g.away : g.home;
+        return `${g.winner} over ${loser}`;
+      }),
+    },
+    peakLead,
     upcoming,
   };
 }
@@ -604,7 +635,41 @@ function streakSpan(row) {
   return `Week ${row.week}, ${esc(row.away)} @ ${esc(row.home)}`;
 }
 
+function seasonIsFinal(stats) {
+  return stats.gameCount > 0 && stats.upcomingCount === 0 && stats.decidedCount === stats.gameCount;
+}
+
+function weekLeaders(stats, week) {
+  const row = stats.cumulative.find((item) => item.week === week);
+  if (!row) return { leaders: [], margin: 0, totals: null };
+  const ordered = stats.players
+    .map((player) => ({ player, total: row.totals[player] }))
+    .sort((a, b) => b.total - a.total || stats.players.indexOf(a.player) - stats.players.indexOf(b.player));
+  const best = ordered.length ? ordered[0].total : 0;
+  const second = ordered.length > 1 ? ordered[1].total : 0;
+  return {
+    leaders: ordered.filter((item) => item.total === best).map((item) => item.player),
+    margin: best - second,
+    totals: row.totals,
+  };
+}
+
+function conferenceLabel(name) {
+  if (name === "Notre Dame & Independents") return "Notre Dame";
+  return name;
+}
+
+function weeklyCrowns(stats) {
+  const crowns = Object.fromEntries(stats.players.map((player) => [player, { outright: 0, ties: 0 }]));
+  for (const row of stats.weekly) {
+    if (row.winners.length === 1) crowns[row.winners[0]].outright += 1;
+    else row.winners.forEach((player) => { crowns[player].ties += 1; });
+  }
+  return crowns;
+}
+
 function renderHero(stats) {
+  const finalSeason = seasonIsFinal(stats);
   const tied = stats.leaderNames.length > 1;
   const nameColor = stats.leaderNames.length === 1 ? colorFor(stats.leaderNames[0]) : "#f4f7f2";
   const marginItems = stats.players
@@ -627,16 +692,23 @@ function renderHero(stats) {
       <div class="st-num labeled" data-label="Behind">${row.behind === 0 ? "—" : row.behind}</div>
     </div>`).join("");
 
+  const kicker = finalSeason
+    ? `${tied ? "🏆 Shared title" : "🏆 Regular-season champion"} · ${esc(stats.season)}`
+    : `${tied ? "🏆 Tied at the top" : "🏆 Season leader"} · ${esc(stats.season)}`;
+  const fine = finalSeason
+    ? `A pick is correct when it matches the winner. All ${stats.decidedCount} games are final. ${esc(stats.asOfNote)}`
+    : `A pick is correct when it matches the winner. ${stats.upcomingCount} games are still upcoming and stay off this table. ${esc(stats.asOfNote)}`;
+
   return `
     <section class="hero" id="hero" aria-labelledby="leader-name">
       <div class="card hero-card">
-        <p class="kicker">${tied ? "🏆 Tied at the top" : "🏆 Season leader"} · ${esc(stats.season)}</p>
-        ${tied ? `<p class="tie-flag">Shared lead</p>` : ""}
+        <p class="kicker">${kicker}</p>
+        ${tied ? `<p class="tie-flag">${finalSeason ? "Shared title" : "Shared lead"}</p>` : ""}
         <h1 class="leader-name" id="leader-name" style="color:${nameColor}">${listNamesHtml(stats.leaderNames)}</h1>
         <p class="hero-record"><span class="led">${stats.maxCorrect}</span><span>correct</span></p>
         <p class="hero-pct"><strong>${pctLabel(stats.maxCorrect, stats.decidedCount)}</strong> win rate · ${stats.decidedCount} decided games</p>
         ${marginBlock}
-        <p class="fine">A pick is correct when it matches the winner. ${stats.upcomingCount} games are still upcoming and stay off this table. ${esc(stats.asOfNote)}</p>
+        <p class="fine">${fine}</p>
       </div>
       <div class="card board-card">
         <p class="kicker">Standings</p>
@@ -1106,14 +1178,287 @@ function renderUpcomingPanel(stats) {
     ${cards}`;
 }
 
-function renderUpcoming(stats) {
-  if (!stats.upcoming.length) {
-    return `
-      <section id="upcoming">
-        <div class="section-head"><p class="kicker">Still to play</p><h2>Upcoming weeks</h2></div>
-        <div class="card"><p class="empty">No weeks left after Week ${esc(stats.asOfWeek)}.</p></div>
-      </section>`;
+function renderChampionBanner(stats) {
+  if (!seasonIsFinal(stats)) return "";
+  const leaders = stats.ranking.filter((row) => row.rank === 1);
+  const rest = stats.ranking.filter((row) => row.rank !== 1);
+  const tied = leaders.length > 1;
+  const champ = leaders[0];
+  const nameColor = tied ? "#f4f7f2" : colorFor(champ.player);
+  const places = ["2nd", "3rd", "4th"];
+  const firstWeek = stats.weekly.length ? stats.weekly[0].week : 0;
+  const lastWeek = stats.weekly.length ? stats.weekly[stats.weekly.length - 1].week : stats.asOfWeek;
+  const podium = rest.map((row, index) => `
+    <li>
+      <p class="place-label">${places[index] || `${row.rank}th`}</p>
+      <p class="place-name">${playerSpan(row.player)}</p>
+      <p class="place-line">${row.correct} / ${row.games} (${pctLabel(row.correct, row.games)}${row.behind ? `, ${row.behind} back` : ""})</p>
+    </li>`).join("");
+
+  return `
+    <section class="champ-banner" id="champion" aria-labelledby="champ-title" style="--pc:${nameColor}">
+      <p class="kicker">Weeks ${firstWeek}–${lastWeek} · ${stats.decidedCount} games</p>
+      <h2 id="champ-title">${esc(stats.season)} Regular Season Complete</h2>
+      <p class="champ-role">${tied ? "Shared champions" : "Regular season champion"}</p>
+      <p class="champ-name" style="color:${nameColor}">${listNamesHtml(leaders.map((row) => row.player))}</p>
+      <p class="champ-record"><span class="led">${champ.correct}</span> <span>/ ${champ.games}</span> <strong>${pctLabel(champ.correct, champ.games)}</strong></p>
+      ${podium ? `<ol class="podium">${podium}</ol>` : ""}
+    </section>`;
+}
+
+function verifiedRaceSentence(stats) {
+  const need = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  if (!need.every((week) => stats.cumulative.some((row) => row.week === week))) return "";
+  const tylerEarly = [1, 2, 3].every((week) => {
+    const lead = weekLeaders(stats, week);
+    return lead.leaders.length === 1 && lead.leaders[0] === "Tyler";
+  });
+  const margins = [1, 2, 3].map((week) => weekLeaders(stats, week).margin);
+  const week4 = weekLeaders(stats, 4);
+  const week5 = weekLeaders(stats, 5);
+  const week6 = weekLeaders(stats, 6);
+  const abigailRun = [7, 8, 9, 10, 11].every((week) => {
+    const lead = weekLeaders(stats, week);
+    return lead.leaders.length === 1 && lead.leaders[0] === "Abigail";
+  });
+  const matches = tylerEarly
+    && margins[0] === 2
+    && margins[1] === 3
+    && margins[2] === 3
+    && week4.leaders.length === 2
+    && week4.leaders.includes("Tyler")
+    && week4.leaders.includes("Abigail")
+    && week5.leaders.length === 1
+    && week5.leaders[0] === "Abigail"
+    && week6.leaders.length === 1
+    && week6.leaders[0] === "Tatum"
+    && week6.margin === 3
+    && abigailRun
+    && weekLeaders(stats, 9).margin === 6;
+  if (!matches) return "";
+  return `${playerSpan("Tyler")} led Weeks 1–3 (by 2–3), tied ${playerSpan("Abigail")} after Week 4, ${playerSpan("Abigail")} took over after Week 5, ${playerSpan("Tatum")} held his lone sole lead after Week 6 (by 3), ${playerSpan("Abigail")} led Weeks 7–11 (peak midseason lead: 6 after Week 9).`;
+}
+
+function renderSeasonRecap(stats) {
+  if (!seasonIsFinal(stats)) return "";
+  const w12 = stats.weekly.find((row) => row.week === 12);
+  const w13 = stats.weekly.find((row) => row.week === 13);
+  const c12 = stats.cumulative.find((row) => row.week === 12);
+  const crowns = weeklyCrowns(stats);
+  const firstWeek = stats.weekly.length ? stats.weekly[0].week : 0;
+  const lastWeek = stats.weekly.length ? stats.weekly[stats.weekly.length - 1].week : stats.asOfWeek;
+
+  let finish = "The last weeks of the regular season are in the books.";
+  if (w12 && w13 && c12 && stats.totals.Tyler && stats.totals.Abigail) {
+    const locked = c12.totals.Tyler === c12.totals.Abigail
+      ? `Deadlocked ${c12.totals.Tyler}–${c12.totals.Abigail} after Week 12`
+      : `After Week 12 it was ${playerSpan("Tyler")} ${c12.totals.Tyler}, ${playerSpan("Abigail")} ${c12.totals.Abigail}`;
+    const week13Line = ["Abigail", "Tatum", "Tyler"]
+      .filter((player) => w13.scores[player])
+      .map((player) => `${playerSpan(player)} went ${w13.scores[player].correct}/${w13.scores[player].games}`)
+      .join(", ");
+    const champ = stats.ranking[0];
+    const second = stats.ranking.find((row) => row.rank !== 1);
+    const winBy = second ? champ.correct - second.correct : 0;
+    const onlyHit = stats.closing.tylerHits === 1
+      ? `Tyler's only hit was ${esc(stats.closing.tylerHitLines[0])}`
+      : `${playerSpan("Tyler")} took ${stats.closing.tylerHits} of those splits`;
+    const peak = stats.peakLead
+      && stats.peakLead.player === champ.player
+      && stats.peakLead.margin === winBy
+      ? " — also the largest sole lead of the entire season"
+      : "";
+    finish = `${locked} (${playerSpan("Tyler")} went ${w12.scores.Tyler.correct}/${w12.scores.Tyler.games} in Week 12); in Week 13 ${week13Line}. Of the ${stats.closing.splits} games ${playerSpan("Tyler")} and ${playerSpan("Abigail")} split in Week 13, ${playerSpan("Abigail")} went ${stats.closing.abigailHits}-${stats.closing.tylerHits} (${onlyHit}) to win by ${winBy}${peak}.`;
   }
+
+  const race = verifiedRaceSentence(stats) || `${leadSentence(stats)} The lead strip in the race chart shows every handoff.`;
+  const crownCards = stats.ranking.map((row) => {
+    const crown = crowns[row.player];
+    const total = crown.outright + crown.ties;
+    return `
+      <article class="card crown-card" style="--pc:${colorFor(row.player)}">
+        <p class="kicker">Weekly crowns</p>
+        <p>${playerSpan(row.player)}</p>
+        <p class="led">${total}</p>
+        <p>${crown.outright} outright / ${crown.ties} ${crown.ties === 1 ? "tie" : "ties"}</p>
+      </article>`;
+  }).join("");
+
+  const bestOrder = stats.players.slice().sort((a, b) => {
+    const left = stats.weeksBestWorst[b].best;
+    const right = stats.weeksBestWorst[a].best;
+    return left.pct - right.pct || left.correct - right.correct;
+  });
+  const bestSame = stats.players.every((player) => (
+    stats.weeksBestWorst[player].best
+    && stats.weeksBestWorst[player].best.week === stats.weeksBestWorst[stats.players[0]].best.week
+  ));
+  const bestBits = bestOrder.map((player) => {
+    const best = stats.weeksBestWorst[player].best;
+    return `${playerSpan(player)} ${best.correct}/${best.games} ${pctLabel(best.correct, best.games)}`;
+  }).join(", ");
+  const worstBits = stats.ranking.map((row) => {
+    const worst = stats.weeksBestWorst[row.player].worst;
+    return `${playerSpan(row.player)} Week ${worst.week} (${worst.correct}/${worst.games}, ${pctLabel(worst.correct, worst.games)})`;
+  }).join("; ");
+  const bestIntro = bestSame && stats.weeksBestWorst[stats.players[0]].best
+    ? `Best week for everyone was Week ${stats.weeksBestWorst[stats.players[0]].best.week} (${bestBits}).`
+    : `Best weeks: ${bestBits}.`;
+  const worstRows = stats.ranking.map((row) => {
+    const best = stats.weeksBestWorst[row.player].best;
+    const worst = stats.weeksBestWorst[row.player].worst;
+    return `
+      <tr>
+        <th scope="row">${playerSpan(row.player)}</th>
+        <td>Week ${best.week} · ${best.correct}/${best.games} · ${pctLabel(best.correct, best.games)}</td>
+        <td>Week ${worst.week} · ${worst.correct}/${worst.games} · ${pctLabel(worst.correct, worst.games)}</td>
+      </tr>`;
+  }).join("");
+
+  const confOrder = ["SEC", "Big Ten", "ACC", "Big 12", "Notre Dame & Independents"];
+  const conferences = stats.conferences.slice().sort((a, b) => {
+    const ai = confOrder.indexOf(a.name);
+    const bi = confOrder.indexOf(b.name);
+    return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi) || a.name.localeCompare(b.name);
+  });
+  const confRows = conferences.map((conf) => {
+    const ranked = stats.players.slice().sort((a, b) => {
+      const left = conf.byPlayer[b];
+      const right = conf.byPlayer[a];
+      return left.pct - right.pct || left.correct - right.correct || stats.players.indexOf(a) - stats.players.indexOf(b);
+    });
+    const top = ranked[0];
+    const topStat = conf.byPlayer[top];
+    const tied = ranked.filter((player) => {
+      const stat = conf.byPlayer[player];
+      return stat.pct === topStat.pct && stat.correct === topStat.correct;
+    });
+    const perfect = topStat.made > 0 && topStat.correct === topStat.made;
+    return `
+      <li>
+        <span class="conf-name">${esc(conferenceLabel(conf.name))}</span>
+        <span>${tied.map((player) => playerSpan(player)).join('<span class="amp">&amp;</span>')}</span>
+        <span class="conf-rec">${topStat.correct}/${topStat.made} · ${perfect ? "perfect" : pctLabel(topStat.correct, topStat.made)}</span>
+      </li>`;
+  }).join("");
+
+  const soloTotal = stats.players.reduce((sum, player) => sum + stats.h2h.soleCorrect[player], 0);
+  const pairRight = stats.h2h.split - soloTotal;
+  const soloBits = stats.players
+    .slice()
+    .sort((a, b) => stats.h2h.soleCorrect[b] - stats.h2h.soleCorrect[a] || stats.players.indexOf(a) - stats.players.indexOf(b))
+    .map((player) => `${playerSpan(player)} ${stats.h2h.soleCorrect[player]}`)
+    .join(", ");
+  const streakGroups = [];
+  stats.players
+    .map((player) => ({
+      player,
+      best: stats.streaks[player].best,
+      week: stats.streaks[player].bestStart ? stats.streaks[player].bestStart.week : null,
+    }))
+    .sort((a, b) => b.best - a.best || stats.players.indexOf(a.player) - stats.players.indexOf(b.player))
+    .forEach((row) => {
+      const last = streakGroups[streakGroups.length - 1];
+      if (!last || last.best !== row.best || last.week !== row.week) {
+        streakGroups.push({ best: row.best, week: row.week, players: [row.player] });
+      } else last.players.push(row.player);
+    });
+  const streakLine = streakGroups
+    .map((group) => `${listNamesHtml(group.players)} ${group.best} straight${group.week != null ? ` (Week ${group.week})` : ""}`)
+    .join(", ");
+  const roadSorted = stats.players.slice().sort((a, b) => stats.homeAway[a].awayPicks - stats.homeAway[b].awayPicks);
+  const fewest = roadSorted[0];
+  const roadRate = (player) => {
+    const row = stats.homeAway[player];
+    return row.awayPicks ? row.awayCorrect / row.awayPicks : 0;
+  };
+  const bestRoad = stats.players.slice().sort((a, b) => roadRate(b) - roadRate(a) || stats.players.indexOf(a) - stats.players.indexOf(b))[0];
+  const roadCompare = roadSorted
+    .map((player) => `${player === fewest ? "" : `${esc(player)} `}${stats.homeAway[player].awayPicks}`)
+    .join(", ");
+  const roadSentence = fewest === bestRoad
+    ? `${playerSpan(fewest)} picked the fewest road teams (${stats.homeAway[fewest].awayPicks} vs ${roadSorted.slice(1).map((player) => `${esc(player)} ${stats.homeAway[player].awayPicks}`).join(", ")}) with the highest road accuracy (${pctLabel(stats.homeAway[fewest].awayCorrect, stats.homeAway[fewest].awayPicks)}).`
+    : `${playerSpan(fewest)} picked the fewest road teams (${roadCompare}). ${playerSpan(bestRoad)} had the highest road accuracy (${pctLabel(stats.homeAway[bestRoad].awayCorrect, stats.homeAway[bestRoad].awayPicks)}).`;
+
+  return `
+    <section id="finale">
+      <div class="section-head">
+        <p class="kicker">End of season</p>
+        <h2>End-of-season recap</h2>
+        <p class="lede">Weeks ${firstWeek}–${lastWeek} are final — ${stats.decidedCount} games. ${listNamesHtml(stats.leaderNames)} ${stats.leaderNames.length === 1 ? "is" : "are"} the regular-season champion.</p>
+      </div>
+      <div class="finale-stack">
+        <article class="card finale-story">
+          <h3>The finish</h3>
+          <p class="story">${finish}</p>
+        </article>
+        <article class="card finale-story">
+          <h3>Season race</h3>
+          <p class="story">${race}</p>
+        </article>
+        <div class="crown-grid">${crownCards}</div>
+        <article class="card">
+          <h3>Best and worst weeks</h3>
+          <p class="story">${bestIntro} Worst by %: ${worstBits}.</p>
+          <div class="table-wrap">
+            <table>
+              <caption>Best week is the highest win percentage. Worst week is the lowest.</caption>
+              <thead>
+                <tr><th scope="col">Player</th><th scope="col">Best week</th><th scope="col">Worst week</th></tr>
+              </thead>
+              <tbody>${worstRows}</tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Conference leaders</h3>
+          <p class="story">${playerSpan("Tatum")} led the SEC, ${playerSpan("Abigail")} led the Big Ten and the ACC, and ${playerSpan("Tyler")} led the Big 12 and was perfect on Notre Dame.</p>
+          <ul class="conf-leaders">${confRows}</ul>
+        </article>
+        <div class="card-grid">
+          <article class="card stat-card">
+            <p class="kicker">Solo calls</p>
+            <p class="story">${soloBits}</p>
+            <p>A solo call is the only correct pick on that game.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="kicker">How the ${stats.decidedCount} games split</p>
+            <p class="story">${stats.h2h.allCorrect} unanimous hits, ${stats.h2h.allWrong} unanimous misses, ${pairRight} 2-1 splits.</p>
+            <p>Those 2-1 splits are games the pair got right. The ${soloTotal} solo calls are the other splits, where only one picker was right.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="kicker">Longest hot streaks</p>
+            <p class="story">${streakLine}.</p>
+            <p>Straight correct picks, walking decided games in file order.</p>
+          </article>
+          <article class="card stat-card">
+            <p class="kicker">Road picks</p>
+            <p class="story">${roadSentence}</p>
+            <p>A road pick is the away team.</p>
+          </article>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderPostseasonCallout() {
+  return `
+    <section id="postseason">
+      <div class="section-head">
+        <p class="kicker">Next board</p>
+        <h2>Postseason Pick'em</h2>
+        <p class="lede">Conference championships, bowls, and the 12-team CFP bracket live on their own board. Those points never mix with this regular-season total.</p>
+      </div>
+      <a class="postseason-card" href="./postseason/">
+        <span class="postseason-kicker">Separate scores · championship weekend is set</span>
+        <span class="postseason-title">2026-27 Postseason Pick'em <span aria-hidden="true">→</span></span>
+        <span class="postseason-copy">Bowl matchups and the CFP bracket are announced Sunday, Dec 6 at 11:00 AM CT.</span>
+      </a>
+    </section>`;
+}
+
+function renderUpcoming(stats) {
+  if (!stats.upcoming.length) return renderPostseasonCallout();
   const tabs = stats.upcoming.map((row) => {
     const selected = row.week === ui.week;
     const date = row.date ? formatDate(row.date) : "";
@@ -1134,16 +1479,22 @@ function renderUpcoming(stats) {
 }
 
 function renderFooter(stats) {
+  const finalSeason = seasonIsFinal(stats);
   return `
     <footer class="site-footer wrap">
       <p>${esc(stats.asOfNote)}</p>
+      ${finalSeason ? `<p>The 2026 regular season is complete. Postseason picks are scored on a separate board.</p>` : ""}
       <p>View-only family site</p>
     </footer>`;
 }
 
 function renderPage(stats) {
-  const jumps = [
-    ["hero", "Leader"],
+  const finalSeason = seasonIsFinal(stats);
+  const jumps = [];
+  if (finalSeason) jumps.push(["champion", "Champion"]);
+  jumps.push(["hero", "Leader"]);
+  if (finalSeason) jumps.push(["finale", "Recap"]);
+  jumps.push(
     ["race", "Race"],
     ["weeks", "Weeks"],
     ["h2h", "Head-to-head"],
@@ -1152,12 +1503,12 @@ function renderPage(stats) {
     ["conferences", "Conferences"],
     ["fun", "Streaks"],
     ["recap", `Week ${stats.asOfWeek}`],
-    ["upcoming", "Upcoming"],
-  ];
+    stats.upcoming.length ? ["upcoming", "Upcoming"] : ["postseason", "Postseason"],
+  );
   return `
     <header class="topbar wrap">
       <p class="wordmark"><span class="ball" aria-hidden="true">🏈</span> Family CFB Pick'em</p>
-      <p class="season-pill">${esc(stats.season)} · Week ${esc(stats.asOfWeek)}</p>
+      <p class="season-pill">${finalSeason ? `${esc(stats.season)} · Final` : `${esc(stats.season)} · Week ${esc(stats.asOfWeek)}`}</p>
     </header>
     <div class="jump-bar">
       <nav class="wrap jump" aria-label="Sections">
@@ -1165,7 +1516,9 @@ function renderPage(stats) {
       </nav>
     </div>
     <main class="wrap">
+      ${renderChampionBanner(stats)}
       ${renderHero(stats)}
+      ${renderSeasonRecap(stats)}
       ${renderRace(stats)}
       ${renderWeeks(stats)}
       ${renderH2H(stats)}
@@ -1392,9 +1745,12 @@ async function boot() {
     }
     const stats = computeStats(data);
     if (stats.upcoming.length) ui.week = stats.upcoming[0].week;
-    document.title = `${data.season} Family CFB Pick'em`;
+    document.title = seasonIsFinal(stats)
+      ? `${data.season} Regular Season Final · Family CFB Pick'em`
+      : `${data.season} Family CFB Pick'em`;
     app.innerHTML = renderPage(stats);
     app.dataset.ready = "1";
+    app.dataset.final = seasonIsFinal(stats) ? "1" : "0";
     app.dataset.decided = String(stats.decidedCount);
     app.dataset.abigail = String(stats.totals.Abigail ? stats.totals.Abigail.correct : "");
     app.dataset.tyler = String(stats.totals.Tyler ? stats.totals.Tyler.correct : "");
