@@ -314,7 +314,7 @@ function champCard(game, players) {
 function bowlCard(game, players) {
   const view = presentGame(game);
   const meta = metaLine(view);
-  const title = view.title || `${view.left} vs ${view.right}`;
+  const title = game.bowl || view.title || `${view.left} vs ${view.right}`;
   return `
     <article class="card game-card">
       <header>
@@ -377,7 +377,7 @@ function renderBowls(data, players, active) {
   const rows = scoreFlat(championships.concat(bowls), players);
   const games = championships.length + bowls.length;
   const bowlCards = bowls.length
-    ? `<div class="game-grid">${bowls.map((game) => bowlCard(game, players)).join("")}</div>`
+    ? `<div class="game-grid bowls">${bowls.map((game) => bowlCard(game, players)).join("")}</div>`
     : "";
   const emptyNote = bowls.length
     ? ""
@@ -430,6 +430,10 @@ function sideLine(side, game, eliminated) {
   return `<span class="${classes.join(" ")}"><span>${esc(side.label)}</span>${bye}</span>`;
 }
 
+function gameWhen(game) {
+  return [displayDate(game.date), kickoffLabel(game.kickoffCT), game.tv].filter(Boolean).join(" · ");
+}
+
 function slotButton(game, player, block, byId, eliminated) {
   const left = sideInfo(game, "A", byId);
   const right = sideInfo(game, "B", byId);
@@ -437,9 +441,12 @@ function slotButton(game, player, block, byId, eliminated) {
   const state = player ? pickState(pick, game, eliminated) : "pending";
   const pickText = pickLabel(pick, state);
   const tbd = game.bowlConfirmed === false ? `<span class="mini-tbd">TBD</span>` : "";
+  const when = gameWhen(game);
   return `
     <button type="button" class="slot" data-game="${esc(game.id)}" style="--pc:${player ? colorFor(player) : "var(--gold)"}">
       <span class="slot-top"><span>${esc(game.id)} · ${esc(pointsLabel(game.points))}</span>${tbd}</span>
+      ${game.game ? `<span class="slot-name">${esc(game.game)}</span>` : ""}
+      ${when ? `<span class="meta">${esc(when)}</span>` : ""}
       ${sideLine(left, game, eliminated)}
       ${sideLine(right, game, eliminated)}
       <span class="slot-pick ${state}">${player ? `${esc(player)}: ` : ""}${esc(pickText)}</span>
@@ -492,6 +499,8 @@ function compareView(block, players, rounds, byId, eliminated, rows) {
       <article class="compare-game">
         <button type="button" class="slot compare-open" data-game="${esc(game.id)}">
           <span class="slot-top"><span>${esc(game.id)} · ${esc(round.round)} · ${esc(pointsLabel(game.points))}</span></span>
+          ${game.game ? `<span class="slot-name">${esc(game.game)}</span>` : ""}
+          ${gameWhen(game) ? `<span class="meta">${esc(gameWhen(game))}</span>` : ""}
           <span class="side-line">${esc(left.label)}</span>
           <span class="side-line">${esc(right.label)}</span>
           <span class="meta">${isDecided(game) ? `Winner ${esc(game.winner)}` : "No winner yet"}</span>
@@ -543,9 +552,10 @@ function renderCfp(data, players, active) {
     ["Championship", scoring.championship],
   ];
   const lock = block.lockNote || "Picks lock at the first kickoff, Fri Dec 18, 7:00 PM CT.";
-  const source = block.sourceUrl
-    ? `<a href="${esc(block.sourceUrl)}" rel="noopener noreferrer">Official CFP rankings</a>`
-    : "";
+  const sources = [
+    block.sourceUrl ? `<a href="${esc(block.sourceUrl)}" rel="noopener noreferrer">Official CFP rankings</a>` : "",
+    block.scheduleSourceUrl ? `<a href="${esc(block.scheduleSourceUrl)}" rel="noopener noreferrer">CFP schedule</a>` : "",
+  ].filter(Boolean).join(" · ");
   const personTabs = players.map((player, index) => `
     <button type="button" class="person-tab" role="tab" id="person-tab-${esc(player)}" data-person-tab="${esc(player)}" style="--pc:${colorFor(player)}" aria-selected="${index === 0 ? "true" : "false"}" tabindex="${index === 0 ? "0" : "-1"}">${esc(player)}</button>`).join("");
   const boards = players.map((player) => personBracket(player, block, rounds, byId, eliminated)).join("");
@@ -559,7 +569,7 @@ function renderCfp(data, players, active) {
         <span class="max">${esc(String(block.maxPoints || 22))} pts max</span>
       </div>
       <p class="lock-note">${esc(lock)}</p>
-      ${source ? `<p class="source-line">${source}</p>` : ""}
+      ${sources ? `<p class="source-line">${sources}</p>` : ""}
       ${unconfirmedList(block.unconfirmed)}
       <div class="card" style="margin-top:14px">
         <h3>Leaderboard</h3>

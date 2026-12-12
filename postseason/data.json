@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "asOf": "Selection Sunday, Dec 6, 2026: conference championships final; 12-team CFP bracket set; Power 4/Notre Dame bowl matchups still being announced.",
+  "asOf": "Friday, Dec 11, 2026: conference championships final; all 20 Power 4 bowl games scheduled and loaded; CFP kickoff times and bowl assignments confirmed.",
   "players": [
     "Tyler",
     "Tatum",
@@ -103,99 +103,358 @@
           "final": "Indiana 31-21"
         }
       ],
-      "bowls": [],
-      "bowlsNote": "As of Dec 6, 1:00 PM CT no non-CFP bowl with a Power 4 team or Notre Dame had both teams officially announced; bowls fill in during Sunday afternoon/evening and will be added to the sheet and this array then.",
+      "bowls": [
+        {
+          "key": "BOWL_Gasparilla_Cincinnati_Alabama",
+          "round": "Bowl",
+          "bowl": "Gasparilla Bowl",
+          "date": "2026-12-18",
+          "kickoffCT": "1:30 PM",
+          "tv": "ESPN",
+          "away": "Cincinnati",
+          "home": "Alabama",
+          "venue": "Raymond James Stadium, Tampa",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Independence_ArizonaState_Washington",
+          "round": "Bowl",
+          "bowl": "Independence Bowl",
+          "date": "2026-12-22",
+          "kickoffCT": "7:30 PM",
+          "tv": "ESPN",
+          "away": "Arizona State",
+          "home": "Washington",
+          "venue": "Independence Stadium, Shreveport",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Poinsettia_Stanford_OregonState",
+          "round": "Bowl",
+          "bowl": "Poinsettia Bowl",
+          "date": "2026-12-23",
+          "kickoffCT": "6:30 PM",
+          "tv": "CW",
+          "away": "Stanford",
+          "home": "Oregon State",
+          "venue": "Snapdragon Stadium, San Diego",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Pinstripe_Virginia_Northwestern",
+          "round": "Bowl",
+          "bowl": "Pinstripe Bowl",
+          "date": "2026-12-26",
+          "kickoffCT": "11:00 AM",
+          "tv": "ABC",
+          "away": "Virginia",
+          "home": "Northwestern",
+          "venue": "Yankee Stadium, Bronx",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Fenway_JamesMadison_Pittsburgh",
+          "round": "Bowl",
+          "bowl": "Fenway Bowl",
+          "date": "2026-12-26",
+          "kickoffCT": "1:00 PM",
+          "tv": "ESPN",
+          "away": "James Madison",
+          "home": "Pittsburgh",
+          "venue": "Fenway Park, Boston",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Mayo_Illinois_NorthCarolina",
+          "round": "Bowl",
+          "bowl": "Duke's Mayo Bowl",
+          "date": "2026-12-26",
+          "kickoffCT": "2:30 PM",
+          "tv": "ABC",
+          "away": "Illinois",
+          "home": "North Carolina",
+          "venue": "Bank of America Stadium, Charlotte",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Cactus_Minnesota_UCF",
+          "round": "Bowl",
+          "bowl": "Cactus Bowl",
+          "date": "2026-12-26",
+          "kickoffCT": "6:30 PM",
+          "tv": "ABC",
+          "away": "Minnesota",
+          "home": "UCF",
+          "venue": "Mountain America Stadium, Tempe",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Military_Army_VirginiaTech",
+          "round": "Bowl",
+          "bowl": "Military Bowl",
+          "date": "2026-12-28",
+          "kickoffCT": "1:00 PM",
+          "tv": "ESPN",
+          "away": "Army",
+          "home": "Virginia Tech",
+          "venue": "Navy-Marine Corps Memorial Stadium, Annapolis",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Holiday_Duke_Arizona",
+          "round": "Bowl",
+          "bowl": "Holiday Bowl",
+          "date": "2026-12-28",
+          "kickoffCT": "4:00 PM",
+          "tv": "CW",
+          "away": "Duke",
+          "home": "Arizona",
+          "venue": "Snapdragon Stadium, San Diego",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Birmingham_EastCarolina_SouthCarolina",
+          "round": "Bowl",
+          "bowl": "Birmingham Bowl",
+          "date": "2026-12-29",
+          "kickoffCT": "1:00 PM",
+          "tv": "ESPN",
+          "away": "East Carolina",
+          "home": "South Carolina",
+          "venue": "Protective Stadium, Birmingham",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_PopTarts_OklahomaState_Clemson",
+          "round": "Bowl",
+          "bowl": "Pop-Tarts Bowl",
+          "date": "2026-12-29",
+          "kickoffCT": "4:30 PM",
+          "tv": "ESPN",
+          "away": "Oklahoma State",
+          "home": "Clemson",
+          "venue": "Camping World Stadium, Orlando",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Alamo_Houston_Oregon",
+          "round": "Bowl",
+          "bowl": "Alamo Bowl",
+          "date": "2026-12-29",
+          "kickoffCT": "8:00 PM",
+          "tv": "ESPN",
+          "away": "Houston",
+          "home": "Oregon",
+          "venue": "Alamodome, San Antonio",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Gator_Louisville_Auburn",
+          "round": "Bowl",
+          "bowl": "Gator Bowl",
+          "date": "2026-12-30",
+          "kickoffCT": "10:30 AM",
+          "tv": "ESPN",
+          "away": "Louisville",
+          "home": "Auburn",
+          "venue": "EverBank Stadium, Jacksonville",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_MusicCity_PennState_Kentucky",
+          "round": "Bowl",
+          "bowl": "Music City Bowl",
+          "date": "2026-12-30",
+          "kickoffCT": "2:00 PM",
+          "tv": "ESPN",
+          "away": "Penn State",
+          "home": "Kentucky",
+          "venue": "Nissan Stadium, Nashville",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_ReliaQuest_Florida_Nebraska",
+          "round": "Bowl",
+          "bowl": "ReliaQuest Bowl",
+          "date": "2026-12-31",
+          "kickoffCT": "11:00 AM",
+          "tv": "ESPN",
+          "away": "Florida",
+          "home": "Nebraska",
+          "venue": "Raymond James Stadium, Tampa",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Sun_SMU_UCLA",
+          "round": "Bowl",
+          "bowl": "Sun Bowl",
+          "date": "2026-12-31",
+          "kickoffCT": "1:00 PM",
+          "tv": "CBS",
+          "away": "SMU",
+          "home": "UCLA",
+          "venue": "Sun Bowl, El Paso",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_LasVegas_USC_OleMiss",
+          "round": "Bowl",
+          "bowl": "Las Vegas Bowl",
+          "date": "2026-12-31",
+          "kickoffCT": "2:45 PM",
+          "tv": "ESPN",
+          "away": "USC",
+          "home": "Ole Miss",
+          "venue": "Allegiant Stadium, Las Vegas",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Texas_Baylor_Missouri",
+          "round": "Bowl",
+          "bowl": "Texas Bowl",
+          "date": "2026-12-31",
+          "kickoffCT": "6:30 PM",
+          "tv": "ESPN",
+          "away": "Baylor",
+          "home": "Missouri",
+          "venue": "NRG Stadium, Houston",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Citrus_Oklahoma_Wisconsin",
+          "round": "Bowl",
+          "bowl": "Citrus Bowl",
+          "date": "2027-01-02",
+          "kickoffCT": "11:00 AM",
+          "tv": "ABC",
+          "away": "Oklahoma",
+          "home": "Wisconsin",
+          "venue": "Camping World Stadium, Orlando",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        },
+        {
+          "key": "BOWL_Liberty_IowaState_LSU",
+          "round": "Bowl",
+          "bowl": "Liberty Bowl",
+          "date": "2027-01-02",
+          "kickoffCT": "6:30 PM",
+          "tv": "ABC",
+          "away": "Iowa State",
+          "home": "LSU",
+          "venue": "Simmons Bank Liberty Stadium, Memphis",
+          "picks": {
+            "Tyler": null,
+            "Tatum": null,
+            "Abigail": null
+          },
+          "winner": null
+        }
+      ],
+      "bowlsNote": "20 regular (non-CFP) bowl games include a Power 4 team. Notre Dame is the No. 3 CFP seed and plays only in the CFP, not a non-CFP bowl. All times Central.",
       "championshipsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80",
       "standings": {
         "Tyler": 2,
         "Tatum": 2,
         "Abigail": 4,
-        "gamesDecided": 4
+        "gamesDecided": 4,
+        "gamesTotal": 24
       },
-      "bowlsPending": [
-        {
-          "bowl": "Pinstripe Bowl",
-          "date": "2026-12-26",
-          "kickoffCT": "11:00 AM",
-          "tv": "ABC",
-          "site": "Yankee Stadium, Bronx, N.Y.",
-          "confirmedTeams": [
-            "Virginia"
-          ]
-        },
-        {
-          "bowl": "Fenway Bowl",
-          "date": "2026-12-26",
-          "kickoffCT": "1:00 PM",
-          "tv": "ESPN",
-          "site": "Fenway Park, Boston",
-          "confirmedTeams": [
-            "Pitt"
-          ]
-        },
-        {
-          "bowl": "Duke's Mayo Bowl",
-          "date": "2026-12-26",
-          "kickoffCT": "2:30 PM",
-          "tv": "ABC",
-          "site": "Bank of America Stadium, Charlotte",
-          "confirmedTeams": [
-            "North Carolina"
-          ]
-        },
-        {
-          "bowl": "Military Bowl",
-          "date": "2026-12-28",
-          "kickoffCT": "1:00 PM",
-          "tv": "ESPN",
-          "site": "Navy-Marine Corps Memorial Stadium, Annapolis",
-          "confirmedTeams": [
-            "Virginia Tech"
-          ],
-          "note": "On3 lists Army as the opponent; NCAA.com still shows TBA"
-        },
-        {
-          "bowl": "Holiday Bowl",
-          "date": "2026-12-28",
-          "kickoffCT": "4:00 PM",
-          "tv": "CW",
-          "site": "Snapdragon Stadium, San Diego",
-          "confirmedTeams": [
-            "Duke"
-          ]
-        },
-        {
-          "bowl": "Pop-Tarts Bowl",
-          "date": "2026-12-29",
-          "kickoffCT": "4:30 PM",
-          "tv": "ESPN",
-          "site": "Camping World Stadium, Orlando",
-          "confirmedTeams": [
-            "Clemson"
-          ]
-        },
-        {
-          "bowl": "Gator Bowl",
-          "date": "2026-12-30",
-          "kickoffCT": "10:30 AM",
-          "tv": "ESPN",
-          "site": "EverBank Stadium, Jacksonville",
-          "confirmedTeams": [
-            "Louisville"
-          ]
-        },
-        {
-          "bowl": "Sun Bowl",
-          "date": "2026-12-31",
-          "kickoffCT": "1:00 PM",
-          "tv": "CBS",
-          "site": "Sun Bowl, El Paso",
-          "confirmedTeams": [
-            "SMU"
-          ]
-        }
-      ],
-      "bowlsSource": "https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times (corroborated by On3 bowl tracker); times from ESPN scoreboard API seasontype=3"
+      "bowlsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&limit=300 (checked Dec 11, 2026); cross-checked with https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
     },
     "cfpBracket": {
       "name": "12-Team CFP Bracket",
@@ -218,9 +477,9 @@
           "seedB": 9,
           "teamB": "Indiana",
           "home": "BYU",
-          "date": "2026-12-18 or 2026-12-19",
-          "kickoffCT": null,
-          "tv": null,
+          "date": "2026-12-18",
+          "kickoffCT": "7:00 PM",
+          "tv": "ESPN",
           "site": "LaVell Edwards Stadium, Provo, Utah (campus)",
           "feedsInto": "QF1",
           "winner": null,
@@ -229,7 +488,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "8 BYU vs 9 Indiana"
+          "matchup": "8 BYU vs 9 Indiana",
+          "kickoffISO": "2026-12-18T19:00:00-06:00"
         },
         {
           "id": "R1B",
@@ -241,9 +501,9 @@
           "seedB": 12,
           "teamB": "Boise State",
           "home": "Texas",
-          "date": "2026-12-18 or 2026-12-19",
-          "kickoffCT": null,
-          "tv": null,
+          "date": "2026-12-19",
+          "kickoffCT": "2:30 PM",
+          "tv": "TNT",
           "site": "DKR-Texas Memorial Stadium, Austin, Texas (campus)",
           "feedsInto": "QF2",
           "winner": null,
@@ -252,7 +512,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "5 Texas vs 12 Boise State"
+          "matchup": "5 Texas vs 12 Boise State",
+          "kickoffISO": "2026-12-19T14:30:00-06:00"
         },
         {
           "id": "R1C",
@@ -264,9 +525,9 @@
           "seedB": 10,
           "teamB": "Texas Tech",
           "home": "Miami (FL)",
-          "date": "2026-12-18 or 2026-12-19",
-          "kickoffCT": null,
-          "tv": null,
+          "date": "2026-12-19",
+          "kickoffCT": "6:30 PM",
+          "tv": "TNT",
           "site": "Hard Rock Stadium, Miami Gardens, Fla. (campus)",
           "feedsInto": "QF3",
           "winner": null,
@@ -275,7 +536,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "7 Miami (FL) vs 10 Texas Tech"
+          "matchup": "7 Miami (FL) vs 10 Texas Tech",
+          "kickoffISO": "2026-12-19T18:30:00-06:00"
         },
         {
           "id": "R1D",
@@ -287,9 +549,9 @@
           "seedB": 11,
           "teamB": "Iowa",
           "home": "Tennessee",
-          "date": "2026-12-18 or 2026-12-19",
-          "kickoffCT": null,
-          "tv": null,
+          "date": "2026-12-19",
+          "kickoffCT": "11:00 AM",
+          "tv": "ABC/ESPN",
           "site": "Neyland Stadium, Knoxville, Tenn. (campus)",
           "feedsInto": "QF4",
           "winner": null,
@@ -298,7 +560,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "6 Tennessee vs 11 Iowa"
+          "matchup": "6 Tennessee vs 11 Iowa",
+          "kickoffISO": "2026-12-19T11:00:00-06:00"
         },
         {
           "id": "QF1",
@@ -309,8 +572,8 @@
           "teamA": "Georgia",
           "feederB": "R1A",
           "date": "2027-01-01",
-          "kickoffCT": null,
-          "tv": null,
+          "kickoffCT": "3:00 PM",
+          "tv": "ABC/ESPN",
           "site": "Chick-fil-A Peach Bowl, Mercedes-Benz Stadium, Atlanta",
           "bowlConfirmed": true,
           "feedsInto": "SF1",
@@ -320,21 +583,22 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "1 Georgia vs R1A winner"
+          "matchup": "1 Georgia vs R1A winner",
+          "kickoffISO": "2027-01-01T15:00:00-06:00"
         },
         {
           "id": "QF2",
           "round": "Quarterfinals",
           "points": 2,
-          "game": "Cotton Bowl",
+          "game": "Rose Bowl",
           "seedA": 4,
           "teamA": "Wake Forest",
           "feederB": "R1B",
           "date": "2027-01-01",
-          "kickoffCT": null,
-          "tv": null,
-          "site": "Goodyear Cotton Bowl Classic, AT&T Stadium, Arlington, Texas",
-          "bowlConfirmed": false,
+          "kickoffCT": "7:00 PM",
+          "tv": "ESPN",
+          "site": "Rose Bowl Game, Rose Bowl Stadium, Pasadena, Calif.",
+          "bowlConfirmed": true,
           "feedsInto": "SF1",
           "winner": null,
           "picks": {
@@ -342,7 +606,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "4 Wake Forest vs R1B winner"
+          "matchup": "4 Wake Forest vs R1B winner",
+          "kickoffISO": "2027-01-01T19:00:00-06:00"
         },
         {
           "id": "QF3",
@@ -356,7 +621,7 @@
           "kickoffCT": "6:30 PM",
           "tv": "TNT/truTV/HBO Max",
           "site": "Vrbo Fiesta Bowl, State Farm Stadium, Glendale, Ariz.",
-          "bowlConfirmed": false,
+          "bowlConfirmed": true,
           "feedsInto": "SF2",
           "winner": null,
           "picks": {
@@ -364,21 +629,22 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "2 Utah vs R1C winner"
+          "matchup": "2 Utah vs R1C winner",
+          "kickoffISO": "2026-12-30T18:30:00-06:00"
         },
         {
           "id": "QF4",
           "round": "Quarterfinals",
           "points": 2,
-          "game": "Rose Bowl",
+          "game": "Cotton Bowl",
           "seedA": 3,
           "teamA": "Notre Dame",
           "feederB": "R1D",
           "date": "2027-01-01",
-          "kickoffCT": null,
-          "tv": null,
-          "site": "Rose Bowl Game, Rose Bowl Stadium, Pasadena, Calif.",
-          "bowlConfirmed": false,
+          "kickoffCT": "11:00 AM",
+          "tv": "TNT/truTV/HBO Max",
+          "site": "Goodyear Cotton Bowl Classic, AT&T Stadium, Arlington, Texas",
+          "bowlConfirmed": true,
           "feedsInto": "SF2",
           "winner": null,
           "picks": {
@@ -386,19 +652,20 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "3 Notre Dame vs R1D winner"
+          "matchup": "3 Notre Dame vs R1D winner",
+          "kickoffISO": "2027-01-01T11:00:00-06:00"
         },
         {
           "id": "SF1",
           "round": "Semifinals",
           "points": 3,
-          "game": "Semifinal (1/4 side)",
+          "game": "Orange Bowl (Semifinal)",
           "feederA": "QF1",
           "feederB": "QF2",
-          "date": "2027-01-14 or 2027-01-15",
+          "date": "2027-01-14",
           "kickoffCT": "6:30 PM",
-          "tv": null,
-          "site": "Orange Bowl (Miami Gardens) or Sugar Bowl (New Orleans), No. 1 seed's choice, not yet posted",
+          "tv": "TNT/truTV/HBO Max",
+          "site": "Capital One Orange Bowl, Hard Rock Stadium, Miami Gardens, Fla.",
           "feedsInto": "FINAL",
           "winner": null,
           "picks": {
@@ -406,19 +673,20 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "QF1 winner vs QF2 winner"
+          "matchup": "QF1 winner vs QF2 winner",
+          "kickoffISO": "2027-01-14T18:30:00-06:00"
         },
         {
           "id": "SF2",
           "round": "Semifinals",
           "points": 3,
-          "game": "Semifinal (2/3 side)",
+          "game": "Sugar Bowl (Semifinal)",
           "feederA": "QF3",
           "feederB": "QF4",
-          "date": "2027-01-14 or 2027-01-15",
+          "date": "2027-01-15",
           "kickoffCT": "6:30 PM",
-          "tv": null,
-          "site": "Orange Bowl or Sugar Bowl (the one Georgia's side does not get)",
+          "tv": "ABC/ESPN",
+          "site": "Allstate Sugar Bowl, Caesars Superdome, New Orleans",
           "feedsInto": "FINAL",
           "winner": null,
           "picks": {
@@ -426,7 +694,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "QF3 winner vs QF4 winner"
+          "matchup": "QF3 winner vs QF4 winner",
+          "kickoffISO": "2027-01-15T18:30:00-06:00"
         },
         {
           "id": "FINAL",
@@ -445,7 +714,8 @@
             "Tatum": null,
             "Abigail": null
           },
-          "matchup": "SF1 winner vs SF2 winner"
+          "matchup": "SF1 winner vs SF2 winner",
+          "kickoffISO": "2027-01-25T18:30:00-06:00"
         }
       ],
       "format": "12-team: 5 conference champions (ACC, Big Ten, Big 12, SEC + highest-ranked Group of Six) and 7 at-large; Notre Dame in if top 12. Seeds 1-4 get byes; seeds 5-8 host First Round on campus (5v12, 6v11, 7v10, 8v9); QFs at Fiesta (Dec 30), Cotton/Peach/Rose (Jan 1); SFs at Orange (Jan 14) and Sugar (Jan 15); title game Jan 25 in Las Vegas. No reseeding: 1 plays 8/9, 2 plays 7/10, 3 plays 6/11, 4 plays 5/12; 1/4 side meets in one semifinal, 2/3 side in the other. New this year: seeds 1-3 picked their QF bowls in order; No. 1 also picked its semifinal site.",
@@ -454,10 +724,11 @@
       "corroboration": [
         "https://www.cbssports.com/college-football/news/college-football-playoff-bracket-matchups-2026-2027/",
         "https://www.ncaa.com/news/football/article/2026-12-06/college-football-playoff-bracket-schedule-rankings-seeds",
-        "https://www.nytimes.com/athletic/7840530/2026/12/06/college-football-playoff-bracket-seeds-schedule/"
+        "https://www.nytimes.com/athletic/7840530/2026/12/06/college-football-playoff-bracket-seeds-schedule/",
+        "https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
       ],
       "lockTime": "2026-12-18T19:00:00-06:00",
-      "lockNote": "Picks lock at the first CFP kickoff, Fri Dec 18, 2026, 7:00 PM CT (ESPN). Which first-round game fills that slot was not yet posted.",
+      "lockNote": "Picks lock at the first CFP kickoff, Fri Dec 18, 2026, 7:00 PM CT (BYU vs Indiana, ESPN).",
       "seeds": {
         "1": "Georgia",
         "2": "Utah",
@@ -485,12 +756,7 @@
           "7:00 PM CT ESPN"
         ]
       },
-      "unconfirmed": [
-        "First Round game-to-time-slot assignments",
-        "Which Jan 1 window the Cotton, Peach and Rose quarterfinals get",
-        "QF bowls for seeds 2-4 (Utah Fiesta, Notre Dame Rose, Wake Forest Cotton) are reported by The Athletic only; Georgia to the Peach is confirmed by CBS Sports and The Athletic",
-        "Which semifinal bowl (Orange Jan 14 / Sugar Jan 15) the 1/4 side plays in"
-      ],
+      "unconfirmed": [],
       "standings": {
         "Tyler": {
           "points": 0,
@@ -555,8 +821,10 @@
         "Abigail": "Abigail Bracket",
         "compare": "Bracket Compare",
         "scoring": "CFP Bracket"
-      }
+      },
+      "scheduleSourceUrl": "https://collegefootballplayoff.com/sports/football/schedule/2026-27",
+      "bowlAssignmentNote": "Official CFP schedule (checked Dec 11): Utah (2) Fiesta, Notre Dame (3) Cotton, Georgia (1) Peach, Wake Forest (4) Rose. The Dec 6 Athletic report had Notre Dame in the Rose and Wake Forest in the Cotton; that was wrong. Orange Bowl semifinal = Rose winner vs Peach winner (1/4 side); Sugar Bowl semifinal = Cotton winner vs Fiesta winner (2/3 side)."
     }
   },
-  "updatedAt": "2026-12-06T13:00:00-06:00"
+  "updatedAt": "2026-12-11T19:30:00-06:00"
 }
