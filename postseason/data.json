@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "asOf": "Friday, Dec 11, 2026: conference championships final; all 20 Power 4 bowl games scheduled and loaded; CFP kickoff times and bowl assignments confirmed.",
+  "asOf": "Sunday, Dec 20, 2026: Gasparilla Bowl final (Alabama); CFP first round complete (BYU, Texas, Miami (FL), Iowa).",
   "players": [
     "Tyler",
     "Tatum",
@@ -115,11 +115,11 @@
           "home": "Alabama",
           "venue": "Raymond James Stadium, Tampa",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Alabama",
+            "Tatum": "Alabama",
+            "Abigail": "Cincinnati"
           },
-          "winner": null
+          "winner": "Alabama"
         },
         {
           "key": "BOWL_Independence_ArizonaState_Washington",
@@ -448,10 +448,10 @@
       "bowlsNote": "20 regular (non-CFP) bowl games include a Power 4 team. Notre Dame is the No. 3 CFP seed and plays only in the CFP, not a non-CFP bowl. All times Central.",
       "championshipsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80",
       "standings": {
-        "Tyler": 2,
-        "Tatum": 2,
+        "Tyler": 3,
+        "Tatum": 3,
         "Abigail": 4,
-        "gamesDecided": 4,
+        "gamesDecided": 5,
         "gamesTotal": 24
       },
       "bowlsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&limit=300 (checked Dec 11, 2026); cross-checked with https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
@@ -482,11 +482,11 @@
           "tv": "ESPN",
           "site": "LaVell Edwards Stadium, Provo, Utah (campus)",
           "feedsInto": "QF1",
-          "winner": null,
+          "winner": "BYU",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "BYU",
+            "Tatum": "BYU",
+            "Abigail": "BYU"
           },
           "matchup": "8 BYU vs 9 Indiana",
           "kickoffISO": "2026-12-18T19:00:00-06:00"
@@ -506,11 +506,11 @@
           "tv": "TNT",
           "site": "DKR-Texas Memorial Stadium, Austin, Texas (campus)",
           "feedsInto": "QF2",
-          "winner": null,
+          "winner": "Texas",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Texas",
+            "Tatum": "Texas",
+            "Abigail": "Texas"
           },
           "matchup": "5 Texas vs 12 Boise State",
           "kickoffISO": "2026-12-19T14:30:00-06:00"
@@ -530,11 +530,11 @@
           "tv": "TNT",
           "site": "Hard Rock Stadium, Miami Gardens, Fla. (campus)",
           "feedsInto": "QF3",
-          "winner": null,
+          "winner": "Miami (FL)",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Miami (FL)",
+            "Tatum": "Texas Tech",
+            "Abigail": "Miami (FL)"
           },
           "matchup": "7 Miami (FL) vs 10 Texas Tech",
           "kickoffISO": "2026-12-19T18:30:00-06:00"
@@ -554,11 +554,11 @@
           "tv": "ABC/ESPN",
           "site": "Neyland Stadium, Knoxville, Tenn. (campus)",
           "feedsInto": "QF4",
-          "winner": null,
+          "winner": "Iowa",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Tennessee",
+            "Tatum": "Iowa",
+            "Abigail": "Tennessee"
           },
           "matchup": "6 Tennessee vs 11 Iowa",
           "kickoffISO": "2026-12-19T11:00:00-06:00"
@@ -579,12 +579,13 @@
           "feedsInto": "SF1",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Georgia",
+            "Tatum": "Georgia",
+            "Abigail": "Georgia"
           },
-          "matchup": "1 Georgia vs R1A winner",
-          "kickoffISO": "2027-01-01T15:00:00-06:00"
+          "matchup": "1 Georgia vs BYU",
+          "kickoffISO": "2027-01-01T15:00:00-06:00",
+          "teamB": "BYU"
         },
         {
           "id": "QF2",
@@ -602,12 +603,13 @@
           "feedsInto": "SF1",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Texas",
+            "Tatum": "Texas",
+            "Abigail": "Wake Forest"
           },
-          "matchup": "4 Wake Forest vs R1B winner",
-          "kickoffISO": "2027-01-01T19:00:00-06:00"
+          "matchup": "4 Wake Forest vs Texas",
+          "kickoffISO": "2027-01-01T19:00:00-06:00",
+          "teamB": "Texas"
         },
         {
           "id": "QF3",
@@ -625,12 +627,13 @@
           "feedsInto": "SF2",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Utah",
+            "Tatum": "Texas Tech",
+            "Abigail": "Utah"
           },
-          "matchup": "2 Utah vs R1C winner",
-          "kickoffISO": "2026-12-30T18:30:00-06:00"
+          "matchup": "2 Utah vs Miami (FL)",
+          "kickoffISO": "2026-12-30T18:30:00-06:00",
+          "teamB": "Miami (FL)"
         },
         {
           "id": "QF4",
@@ -648,12 +651,13 @@
           "feedsInto": "SF2",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Notre Dame",
+            "Tatum": "Notre Dame",
+            "Abigail": "Notre Dame"
           },
-          "matchup": "3 Notre Dame vs R1D winner",
-          "kickoffISO": "2027-01-01T11:00:00-06:00"
+          "matchup": "3 Notre Dame vs Iowa",
+          "kickoffISO": "2027-01-01T11:00:00-06:00",
+          "teamB": "Iowa"
         },
         {
           "id": "SF1",
@@ -669,9 +673,9 @@
           "feedsInto": "FINAL",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Georgia",
+            "Tatum": "Georgia",
+            "Abigail": "Georgia"
           },
           "matchup": "QF1 winner vs QF2 winner",
           "kickoffISO": "2027-01-14T18:30:00-06:00"
@@ -690,9 +694,9 @@
           "feedsInto": "FINAL",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Utah",
+            "Tatum": "Notre Dame",
+            "Abigail": "Utah"
           },
           "matchup": "QF3 winner vs QF4 winner",
           "kickoffISO": "2027-01-15T18:30:00-06:00"
@@ -710,9 +714,9 @@
           "site": "Allegiant Stadium, Las Vegas",
           "winner": null,
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Georgia",
+            "Tatum": "Notre Dame",
+            "Abigail": "Utah"
           },
           "matchup": "SF1 winner vs SF2 winner",
           "kickoffISO": "2027-01-25T18:30:00-06:00"
@@ -759,60 +763,60 @@
       "unconfirmed": [],
       "standings": {
         "Tyler": {
-          "points": 0,
-          "maxPossible": 0,
-          "correct": 0
+          "points": 3,
+          "maxPossible": 21,
+          "correct": 3
         },
         "Tatum": {
-          "points": 0,
-          "maxPossible": 0,
-          "correct": 0
+          "points": 3,
+          "maxPossible": 19,
+          "correct": 3
         },
         "Abigail": {
-          "points": 0,
-          "maxPossible": 0,
-          "correct": 0
+          "points": 3,
+          "maxPossible": 21,
+          "correct": 3
         }
       },
       "picks": {
         "Tyler": {
-          "R1A": null,
-          "R1B": null,
-          "R1C": null,
-          "R1D": null,
-          "QF1": null,
-          "QF2": null,
-          "QF3": null,
-          "QF4": null,
-          "SF1": null,
-          "SF2": null,
-          "FINAL": null
+          "R1A": "BYU",
+          "R1B": "Texas",
+          "R1C": "Miami (FL)",
+          "R1D": "Tennessee",
+          "QF1": "Georgia",
+          "QF2": "Texas",
+          "QF3": "Utah",
+          "QF4": "Notre Dame",
+          "SF1": "Georgia",
+          "SF2": "Utah",
+          "FINAL": "Georgia"
         },
         "Tatum": {
-          "R1A": null,
-          "R1B": null,
-          "R1C": null,
-          "R1D": null,
-          "QF1": null,
-          "QF2": null,
-          "QF3": null,
-          "QF4": null,
-          "SF1": null,
-          "SF2": null,
-          "FINAL": null
+          "R1A": "BYU",
+          "R1B": "Texas",
+          "R1C": "Texas Tech",
+          "R1D": "Iowa",
+          "QF1": "Georgia",
+          "QF2": "Texas",
+          "QF3": "Texas Tech",
+          "QF4": "Notre Dame",
+          "SF1": "Georgia",
+          "SF2": "Notre Dame",
+          "FINAL": "Notre Dame"
         },
         "Abigail": {
-          "R1A": null,
-          "R1B": null,
-          "R1C": null,
-          "R1D": null,
-          "QF1": null,
-          "QF2": null,
-          "QF3": null,
-          "QF4": null,
-          "SF1": null,
-          "SF2": null,
-          "FINAL": null
+          "R1A": "BYU",
+          "R1B": "Texas",
+          "R1C": "Miami (FL)",
+          "R1D": "Tennessee",
+          "QF1": "Georgia",
+          "QF2": "Wake Forest",
+          "QF3": "Utah",
+          "QF4": "Notre Dame",
+          "SF1": "Georgia",
+          "SF2": "Utah",
+          "FINAL": "Utah"
         }
       },
       "sheetTabs": {
@@ -826,5 +830,5 @@
       "bowlAssignmentNote": "Official CFP schedule (checked Dec 11): Utah (2) Fiesta, Notre Dame (3) Cotton, Georgia (1) Peach, Wake Forest (4) Rose. The Dec 6 Athletic report had Notre Dame in the Rose and Wake Forest in the Cotton; that was wrong. Orange Bowl semifinal = Rose winner vs Peach winner (1/4 side); Sugar Bowl semifinal = Cotton winner vs Fiesta winner (2/3 side)."
     }
   },
-  "updatedAt": "2026-12-11T19:30:00-06:00"
+  "updatedAt": "2026-12-20T09:10:00-06:00"
 }
