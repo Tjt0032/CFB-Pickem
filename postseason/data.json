@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "asOf": "Sunday, Dec 20, 2026: Gasparilla Bowl final (Alabama); CFP first round complete (BYU, Texas, Miami (FL), Iowa).",
+  "asOf": "Sunday, Dec 27, 2026: Six more bowls final (Washington, Stanford, Northwestern, James Madison, Illinois, UCF). CFP quarterfinals not yet played.",
   "players": [
     "Tyler",
     "Tatum",
@@ -132,11 +132,11 @@
           "home": "Washington",
           "venue": "Independence Stadium, Shreveport",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Washington",
+            "Tatum": "Washington",
+            "Abigail": "Arizona State"
           },
-          "winner": null
+          "winner": "Washington"
         },
         {
           "key": "BOWL_Poinsettia_Stanford_OregonState",
@@ -149,11 +149,11 @@
           "home": "Oregon State",
           "venue": "Snapdragon Stadium, San Diego",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Oregon State",
+            "Tatum": "Stanford",
+            "Abigail": "Oregon State"
           },
-          "winner": null
+          "winner": "Stanford"
         },
         {
           "key": "BOWL_Pinstripe_Virginia_Northwestern",
@@ -166,11 +166,11 @@
           "home": "Northwestern",
           "venue": "Yankee Stadium, Bronx",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Virginia",
+            "Tatum": "Northwestern",
+            "Abigail": "Northwestern"
           },
-          "winner": null
+          "winner": "Northwestern"
         },
         {
           "key": "BOWL_Fenway_JamesMadison_Pittsburgh",
@@ -183,11 +183,11 @@
           "home": "Pittsburgh",
           "venue": "Fenway Park, Boston",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "James Madison",
+            "Tatum": "James Madison",
+            "Abigail": "James Madison"
           },
-          "winner": null
+          "winner": "James Madison"
         },
         {
           "key": "BOWL_Mayo_Illinois_NorthCarolina",
@@ -200,11 +200,11 @@
           "home": "North Carolina",
           "venue": "Bank of America Stadium, Charlotte",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "North Carolina",
+            "Tatum": "Illinois",
+            "Abigail": "North Carolina"
           },
-          "winner": null
+          "winner": "Illinois"
         },
         {
           "key": "BOWL_Cactus_Minnesota_UCF",
@@ -217,11 +217,11 @@
           "home": "UCF",
           "venue": "Mountain America Stadium, Tempe",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Minnesota",
+            "Tatum": "Minnesota",
+            "Abigail": "UCF"
           },
-          "winner": null
+          "winner": "UCF"
         },
         {
           "key": "BOWL_Military_Army_VirginiaTech",
@@ -234,9 +234,9 @@
           "home": "Virginia Tech",
           "venue": "Navy-Marine Corps Memorial Stadium, Annapolis",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Army",
+            "Tatum": "Army",
+            "Abigail": "Army"
           },
           "winner": null
         },
@@ -251,9 +251,9 @@
           "home": "Arizona",
           "venue": "Snapdragon Stadium, San Diego",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Arizona",
+            "Tatum": "Duke",
+            "Abigail": "Arizona"
           },
           "winner": null
         },
@@ -268,9 +268,9 @@
           "home": "South Carolina",
           "venue": "Protective Stadium, Birmingham",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "South Carolina",
+            "Tatum": "South Carolina",
+            "Abigail": "South Carolina"
           },
           "winner": null
         },
@@ -285,9 +285,9 @@
           "home": "Clemson",
           "venue": "Camping World Stadium, Orlando",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Oklahoma State",
+            "Tatum": "Oklahoma State",
+            "Abigail": "Oklahoma State"
           },
           "winner": null
         },
@@ -302,9 +302,9 @@
           "home": "Oregon",
           "venue": "Alamodome, San Antonio",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Oregon",
+            "Tatum": "Houston",
+            "Abigail": "Houston"
           },
           "winner": null
         },
@@ -319,9 +319,9 @@
           "home": "Auburn",
           "venue": "EverBank Stadium, Jacksonville",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Auburn",
+            "Tatum": "Louisville",
+            "Abigail": "Auburn"
           },
           "winner": null
         },
@@ -336,9 +336,9 @@
           "home": "Kentucky",
           "venue": "Nissan Stadium, Nashville",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Kentucky",
+            "Tatum": "Kentucky",
+            "Abigail": "Kentucky"
           },
           "winner": null
         },
@@ -353,9 +353,9 @@
           "home": "Nebraska",
           "venue": "Raymond James Stadium, Tampa",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Florida",
+            "Tatum": "Nebraska",
+            "Abigail": "Florida"
           },
           "winner": null
         },
@@ -370,9 +370,9 @@
           "home": "UCLA",
           "venue": "Sun Bowl, El Paso",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "UCLA",
+            "Tatum": "UCLA",
+            "Abigail": "UCLA"
           },
           "winner": null
         },
@@ -387,9 +387,9 @@
           "home": "Ole Miss",
           "venue": "Allegiant Stadium, Las Vegas",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "USC",
+            "Tatum": "Ole Miss",
+            "Abigail": "Ole Miss"
           },
           "winner": null
         },
@@ -404,9 +404,9 @@
           "home": "Missouri",
           "venue": "NRG Stadium, Houston",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Baylor",
+            "Tatum": "Missouri",
+            "Abigail": "Baylor"
           },
           "winner": null
         },
@@ -421,9 +421,9 @@
           "home": "Wisconsin",
           "venue": "Camping World Stadium, Orlando",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "Oklahoma",
+            "Tatum": "Oklahoma",
+            "Abigail": "Oklahoma"
           },
           "winner": null
         },
@@ -438,9 +438,9 @@
           "home": "LSU",
           "venue": "Simmons Bank Liberty Stadium, Memphis",
           "picks": {
-            "Tyler": null,
-            "Tatum": null,
-            "Abigail": null
+            "Tyler": "LSU",
+            "Tatum": "LSU",
+            "Abigail": "Iowa State"
           },
           "winner": null
         }
@@ -448,10 +448,10 @@
       "bowlsNote": "20 regular (non-CFP) bowl games include a Power 4 team. Notre Dame is the No. 3 CFP seed and plays only in the CFP, not a non-CFP bowl. All times Central.",
       "championshipsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261205&groups=80",
       "standings": {
-        "Tyler": 3,
-        "Tatum": 3,
-        "Abigail": 4,
-        "gamesDecided": 5,
+        "Tyler": 5,
+        "Tatum": 8,
+        "Abigail": 7,
+        "gamesDecided": 11,
         "gamesTotal": 24
       },
       "bowlsSource": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&limit=300 (checked Dec 11, 2026); cross-checked with https://www.ncaa.com/news/football/article/2026-12-06/2026-27-college-football-bowl-game-schedule-scores-tv-channels-times"
@@ -830,5 +830,5 @@
       "bowlAssignmentNote": "Official CFP schedule (checked Dec 11): Utah (2) Fiesta, Notre Dame (3) Cotton, Georgia (1) Peach, Wake Forest (4) Rose. The Dec 6 Athletic report had Notre Dame in the Rose and Wake Forest in the Cotton; that was wrong. Orange Bowl semifinal = Rose winner vs Peach winner (1/4 side); Sugar Bowl semifinal = Cotton winner vs Fiesta winner (2/3 side)."
     }
   },
-  "updatedAt": "2026-12-20T09:10:00-06:00"
+  "updatedAt": "2026-12-27T09:15:00-06:00"
 }
